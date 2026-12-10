@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error | URLShortener</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;700&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg: #F5F4FF;
+            --ink: #15142B;
+            --muted: #6A6986;
+            --line: rgba(21, 20, 43, .12);
+            --surface: rgba(255, 255, 255, .7);
+            --brand: #5B5BF0;
+            --brand-hover: #4A4AE0;
+            --on-brand: #fff;
+            --m1: #CFD2FF;
+            --m2: #BDF3E1;
+            --m3: #FFD8C2;
+            --danger: #C2334D;
+
+            --display: 'Bricolage Grotesque', 'Segoe UI', system-ui, sans-serif;
+            --body: 'Instrument Sans', 'Segoe UI', system-ui, sans-serif;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #0E0D1F;
+                --ink: #F2F1FF;
+                --muted: #9F9EBE;
+                --line: rgba(255, 255, 255, .14);
+                --surface: rgba(255, 255, 255, .06);
+                --brand: #8B8BFF;
+                --brand-hover: #A1A1FF;
+                --on-brand: #12112A;
+                --m1: #2B2A6B;
+                --m2: #12494A;
+                --m3: #5A2F3A;
+                --danger: #FF8AA0;
+            }
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            color-scheme: light dark;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: var(--body);
+            color: var(--ink);
+
+            background:
+                radial-gradient(60% 50% at 12% 8%, var(--m1) 0%, transparent 70%),
+                radial-gradient(50% 40% at 92% 18%, var(--m2) 0%, transparent 70%),
+                radial-gradient(60% 50% at 70% 100%, var(--m3) 0%, transparent 70%),
+                var(--bg);
+
+            background-attachment: fixed;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--brand);
+            outline-offset: 3px;
+        }
+
+        .top {
+            padding: 24px clamp(20px, 5vw, 48px);
+        }
+
+        .wordmark {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font: 700 18px var(--display);
+            color: inherit;
+            text-decoration: none;
+        }
+
+        .wordmark i {
+            display: grid;
+            place-items: center;
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            background: var(--brand);
+            color: var(--on-brand);
+        }
+
+        main {
+            flex: 1;
+            display: grid;
+            place-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .panel {
+            max-width: 620px;
+            width: 100%;
+        }
+
+        .error-code {
+            font-family: var(--display);
+            font-size: clamp(90px, 18vw, 150px);
+            line-height: .9;
+            letter-spacing: -.07em;
+            color: var(--danger);
+            opacity: .9;
+            animation: rise .6s ease both;
+        }
+
+        h1 {
+            margin-top: 22px;
+            font-family: var(--display);
+            font-size: clamp(34px, 7vw, 58px);
+            line-height: 1.05;
+            letter-spacing: -.04em;
+            font-weight: 700;
+        }
+
+        .lead {
+            margin: 18px auto 30px;
+            max-width: 440px;
+            font-size: 17px;
+            line-height: 1.6;
+            color: var(--muted);
+        }
+
+        .error-box {
+            padding: 20px 24px;
+            border-radius: 20px;
+            text-align: center;
+            background: var(--surface);
+            border: 1px solid var(--danger);
+            color: var(--danger);
+            font-size: 16px;
+            line-height: 1.6;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 24px 50px -28px rgba(40, 40, 120, .3);
+            overflow-wrap: anywhere;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 9px;
+            margin-top: 30px;
+            padding: 15px 28px;
+            border-radius: 999px;
+            border: 0;
+            cursor: pointer;
+            background: var(--brand);
+            color: var(--on-brand);
+            font: 600 16px var(--body);
+            text-decoration: none;
+            transition: transform .2s, background .2s;
+        }
+
+        .btn:hover {
+            background: var(--brand-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-ghost {
+            display: inline-block;
+            margin-top: 14px;
+            padding: 13px 24px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: transparent;
+            color: var(--ink);
+            font: 600 15px var(--body);
+            text-decoration: none;
+            transition: background .2s;
+        }
+
+        .btn-ghost:hover {
+            background: var(--surface);
+        }
+
+        footer {
+            padding: 24px;
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
+        @keyframes rise {
+            from {
+                opacity: 0;
+                transform: translateY(14px);
+            }
+            to {
+                opacity: 1;
+                transform: none;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .error-box {
+                padding: 18px;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="top">
+        <a class="wordmark" href="/api/home/">
+            <i>
+                <svg width="18" height="18" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2.4"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M10 13a5 5 0 0 0 7.07 0l3-3a5 5 0 0 0-7.07-7.07l-1.5 1.5"/>
+                    <path d="M14 11a5 5 0 0 0-7.07 0l-3 3a5 5 0 0 0 7.07 7.07l1.5-1.5"/>
+                </svg>
+            </i>
+            URLShortener
+        </a>
+    </header>
+
+    <main>
+        <section class="panel">
+
+            <div class="error-code">
+                <%= status || 500 %>
+            </div>
+
+            <h1>Oops! Something went wrong.</h1>
+
+            <p class="lead">
+                We couldn't complete your request.
+                Don't worry, you can head back and try again.
+            </p>
+
+            <div class="error-box" role="alert">
+                <%= message || "Something went wrong. Please try again later." %>
+            </div>
+
+            <a class="btn" href="/api/shorten/">
+                <svg width="18" height="18" viewBox="0 0 24 24"
+                    fill="none" stroke="currentColor" stroke-width="2.2"
+                    stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M19 12H5"/>
+                    <path d="m12 19-7-7 7-7"/>
+                </svg>
+                Back to URL Shortener
+            </a>
+
+            <br>
+
+            <a class="btn-ghost" href="/api/home/">
+                Go to Home
+            </a>
+
+        </section>
+    </main>
+
+    <footer>
+        Made with ❤️ for easier sharing.
+    </footer>
+
+</body>
+</html>
