@@ -5,7 +5,7 @@ import urlModel from "../Model/url.model.js";
 import ExpressError from "../Utils/ExpressError.js";
 import validateUrl from "../Utils/ValidateURL.js";
 import { JoiUrlValidation, JoiTextValidation } from "../schema.js";
-import { log } from "console";
+
 
 async function renderUrlShortenerPageController(req, res) {
   res.status(200).render("shortner.ejs");
@@ -33,10 +33,16 @@ async function createShortURLController(req, res, next) {
       SHORT_URL: prefix + Short_Code,
       CONTENT_TYPE: url_check === "url" ? "url" : "text",
     });
+return res.status(201).render("result.ejs", {
+  shortenedUrl: data.SHORT_URL,
+  linkPath: data.CONTENT_TYPE === "text"
+    ? `/api/shorten/tinygo/text/${Short_Code}`
+    : `/api/shorten/tinygo/${Short_Code}`,
+});
+    // return res.status(201).render("result.ejs", {
+    //   shortenedUrl: data.SHORT_URL,
+    // });
 
-    return res.status(201).render("result.ejs", {
-      shortenedUrl: data.SHORT_URL,
-    });
   } catch (err) {
     console.log(err.message);
     next(err);
@@ -67,10 +73,13 @@ async function redirectToOriginalTextController(req, res, next) {
   try {
     const Text_Code = req.params.Text_Code;// i dont know why const{Text_Code} does not work
 
+
     const Redirect_Url = await urlModel.findOne({
       SHORT_URL: prefix + Text_Code,
       CONTENT_TYPE: "text",
     });
+
+   
     if (!Redirect_Url) {
       throw new ExpressError(404, "The Shortened Text does not exist");
     }

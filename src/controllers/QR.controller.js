@@ -7,8 +7,7 @@ import GenerateQR from "../Utils/QR_Generator.js"; // adjust the path
 async function qrCodeController(req, res, next) {
   try {
     const { URL_OR_TEXT } = req.body || {};
-    console.log(req.body);
-    
+
     const url_check = validateUrl(URL_OR_TEXT);
     const { error } =
       url_check === "url"

@@ -104,7 +104,9 @@
             .result { flex-direction: column; align-items: stretch; border-radius: 28px; padding: 22px 14px 14px; }
             .result a { text-align: center; white-space: normal; word-break: break-all; }
         }
-        @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; transition: none !important; }
+        }
     </style>
 </head>
 
@@ -124,13 +126,13 @@
     <main>
         <section class="panel">
 
-            <% if (typeof shortenedUrl !== 'undefined' && shortenedUrl) { %>
+            <% if (typeof shortenedUrl === 'string' && shortenedUrl && typeof linkPath === 'string' && linkPath) { %>
 
                 <h1>Your link is ready.</h1>
                 <p class="lead">Copy it and share it anywhere.</p>
 
                 <div class="result">
-                    <a href="<%= shortenedUrl %>" target="_blank" rel="noopener" id="short-link"><%= shortenedUrl %></a>
+                    <a href="<%= linkPath %>" target="_blank" rel="noopener" id="short-link"><%= shortenedUrl %></a>
                     <button type="button" class="btn" id="copy-btn" aria-live="polite">Copy link</button>
                 </div>
 
@@ -153,7 +155,7 @@
         const copyBtn = document.getElementById('copy-btn');
         if (copyBtn) {
             copyBtn.addEventListener('click', () => {
-                const link = document.getElementById('short-link').textContent.trim();
+                const link = document.getElementById('short-link').href;
                 navigator.clipboard.writeText(link).then(() => {
                     copyBtn.textContent = 'Copied';
                     setTimeout(() => (copyBtn.textContent = 'Copy link'), 2000);
